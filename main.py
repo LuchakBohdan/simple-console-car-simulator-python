@@ -44,8 +44,10 @@ if __name__ == "__main__":
             print("closing program...")
             break
         try:    
-            throttle = float(input("throttle: "))
+            throttle = float(input("throttle(0.0 - 1.0): "))
         except ValueError as e:
+            throttle = 0
+        if throttle > 1.0:
             throttle = 0
 
         car.drive_step(time = time, throttle = throttle)
